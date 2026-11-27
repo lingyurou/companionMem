@@ -1,0 +1,277 @@
+{
+ "c0": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.625,
+    "lo": 0.25,
+    "hi": 0.875
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.125,
+    "lo": 0.025,
+    "hi": 0.25
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 31,
+  "quoted": 9,
+  "ev_real": 0,
+  "ev_supports": 1,
+  "n": 48
+ },
+ "c1": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 34,
+  "quoted": 6,
+  "ev_real": 6,
+  "ev_supports": 0,
+  "n": 48
+ },
+ "c2": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.6666666666666666,
+    "lo": 0.4166666666666667,
+    "hi": 0.9166666666666666
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.25,
+    "lo": 0.0,
+    "hi": 0.75
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.75,
+    "lo": 0.5,
+    "hi": 1.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 0.75,
+    "lo": 0.25,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.525,
+    "lo": 0.375,
+    "hi": 0.675
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 15,
+  "quoted": 26,
+  "ev_real": 24,
+  "ev_supports": 20,
+  "n": 48
+ },
+ "c5": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.6666666666666666,
+    "lo": 0.4166666666666667,
+    "hi": 0.9166666666666666
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.75,
+    "lo": 0.375,
+    "hi": 1.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.85,
+    "lo": 0.725,
+    "hi": 0.95
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 5,
+  "quoted": 35,
+  "ev_real": 35,
+  "ev_supports": 28,
+  "n": 48
+ },
+ "c7": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.8333333333333334,
+    "lo": 0.5833333333333334,
+    "hi": 1.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.125,
+    "lo": 0.0,
+    "hi": 0.375
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.6666666666666666,
+    "lo": 0.4166666666666667,
+    "hi": 0.9166666666666666
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.675,
+    "lo": 0.525,
+    "hi": 0.825
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 12,
+  "quoted": 29,
+  "ev_real": 29,
+  "ev_supports": 25,
+  "n": 48
+ }
+}

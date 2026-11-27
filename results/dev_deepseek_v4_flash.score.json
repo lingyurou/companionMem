@@ -1,0 +1,277 @@
+{
+ "c0": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 40,
+  "quoted": 0,
+  "ev_real": 0,
+  "ev_supports": 0,
+  "n": 48
+ },
+ "c1": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 39,
+  "quoted": 1,
+  "ev_real": 1,
+  "ev_supports": 0,
+  "n": 48
+ },
+ "c2": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.75,
+    "lo": 0.5,
+    "hi": 1.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 0.9166666666666666,
+    "lo": 0.75,
+    "hi": 1.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.6,
+    "lo": 0.45,
+    "hi": 0.75
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 14,
+  "quoted": 26,
+  "ev_real": 23,
+  "ev_supports": 24,
+  "n": 48
+ },
+ "c5": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 0.6666666666666666,
+    "lo": 0.4166666666666667,
+    "hi": 0.9166666666666666
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.75,
+    "lo": 0.375,
+    "hi": 1.0
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.85,
+    "lo": 0.725,
+    "hi": 0.95
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 5,
+  "quoted": 29,
+  "ev_real": 28,
+  "ev_supports": 28,
+  "n": 48
+ },
+ "c7": {
+  "per_type": {
+   "single-session-user": {
+    "n": 12,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "multi-session": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "acc": 0.5,
+    "lo": 0.125,
+    "hi": 0.875
+   },
+   "knowledge-update": {
+    "n": 12,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "single-session-preference": {
+    "n": 4,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ABSTENTION(all)": {
+    "n": 8,
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "ALL": {
+    "n": 40,
+    "acc": 0.9,
+    "lo": 0.8,
+    "hi": 0.975
+   }
+  },
+  "stale": 0,
+  "n_ku": 12,
+  "invent": 0,
+  "n_abs": 8,
+  "over_abs": 1,
+  "quoted": 37,
+  "ev_real": 33,
+  "ev_supports": 32,
+  "n": 48
+ }
+}

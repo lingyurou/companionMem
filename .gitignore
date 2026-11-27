@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large archives & logs (raw data ships as jsonl, not zips)
+*.zip
+*.log
+*.tar.gz
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local run outputs (curated score.json + reports live in results/)
+runs/

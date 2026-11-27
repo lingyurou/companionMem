@@ -1,0 +1,16 @@
+{
+  "n_dialogues": 24,
+  "seed": 20261126,
+  "sessions_per_dialogue": 20,
+  "turns_per_session": 25,
+  "avg_turns": 500.0,
+  "avg_chars": 22558,
+  "avg_est_tokens": 5639,
+  "total_probes": 288,
+  "avg_contested_units": 2.0,
+  "split_sizes": {
+    "train": 16,
+    "dev": 4,
+    "test": 4
+  }
+}

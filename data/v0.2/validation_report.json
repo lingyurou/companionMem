@@ -1,0 +1,19 @@
+{
+  "dialogues": 24,
+  "types": {
+    "single-session-user": 120,
+    "multi-session": 24,
+    "temporal-reasoning": 48,
+    "knowledge-update": 72,
+    "single-session-preference": 24
+  },
+  "errors": [],
+  "warnings": [
+    "记忆句在 dev/test 之间重复 7 条（同值不同实例，不构成泄漏），例如：i've been trying to restore old radios, badly but steadily.",
+    "dev/test 填充句重复率 9%（自身重复基线 92%，模板库共享，可接受）",
+    "记忆句在 dev/train 之间重复 22 条（同值不同实例，不构成泄漏），例如：my sister works as a sound engineer. she's been at it for six years no",
+    "dev/train 填充句重复率 24%（自身重复基线 93%，模板库共享，可接受）",
+    "记忆句在 test/train 之间重复 20 条（同值不同实例，不构成泄漏），例如：first week as a warehouse planner at the clinic. my hands are still le",
+    "test/train 填充句重复率 25%（自身重复基线 93%，模板库共享，可接受）"
+  ]
+}
