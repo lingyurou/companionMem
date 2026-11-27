@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use CompanionMem, please cite the accompanying paper."
+title: "CompanionMem: A Controllable Benchmark for Long-Term Memory Retrieval, Grounding, and Abstention in Companion Dialogue Systems"
+type: software
+authors:
+  - family-names: "Guo"
+    given-names: "Jian"
+  - family-names: "Cheng"
+    given-names: "Qianqian"
+repository-code: "https://github.com/lingyurou/companionMem"
+license: Apache-2.0
+keywords:
+  - long-term memory
+  - dialogue systems
+  - benchmark
+  - abstention
+  - contradiction detection
+abstract: >-
+  CompanionMem is a controllable benchmark for long-term memory in companion-style
+  dialogue systems. Probes are generated from timestamped memory timelines, enabling
+  measurement of memory retrieval accuracy (MRA), contradiction flagging (CF), and
+  proactive confirmation seeking (PCS) under controlled memory-access configurations.

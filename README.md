@@ -1,5 +1,9 @@
 # CompanionMem
 
+[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 **CompanionMem: A Controllable Benchmark for Long-Term Memory Retrieval, Grounding, and Abstention in Companion Dialogue Systems**
 
 CompanionMem is a controllable benchmark for evaluating long-term memory in companion-style dialogue systems. Each probe is generated from a scripted, timestamped memory timeline, so every question has a known ground truth **before** the fact it depends on is even introduced. This makes it possible to measure not just retrieval accuracy, but three behaviors that off-the-shelf memory pipelines routinely get wrong:
@@ -57,6 +61,11 @@ companionmem/
 
 ## Quick start
 
+```bash
+git clone https://github.com/lingyurou/companionMem.git
+cd companionMem
+```
+
 1. **Serve a model** (any OpenAI-compatible endpoint works; vLLM / SGLang / lmdeploy):
 
 ```bash
@@ -103,11 +112,11 @@ Every dataset release must pass `scripts/validate_companionmem.py`:
 
 ## License
 
-Code is released under the [MIT License](LICENSE). The dataset files under `data/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code is released under the [Apache License 2.0](LICENSE). The dataset files under `data/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Citation
 
-If you use CompanionMem, please cite the accompanying paper (under review; citation details to be updated upon acceptance).
+If you use CompanionMem, please cite the accompanying paper (under review; citation details to be updated upon acceptance). Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Acknowledgments
 
