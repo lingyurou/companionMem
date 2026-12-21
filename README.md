@@ -1,123 +1,145 @@
-# CompanionMem
+# CompanionMem — a controllable benchmark for long-term memory in companion dialogue systems
 
-[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
-[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+CompanionMem measures whether a dialogue model can *retrieve*, *ground*, and *abstain on* facts that
+were stated in earlier sessions. Unlike naturalistic long-memory corpora, every probe ships with the
+exact memory entries that answer it, so the same generator, the same probes, and the same prompts can
+be scored under an oracle condition and under a retrieval condition. That is what turns a score into
+an attribution: the difference between the two is the cost of retrieving the wrong three lines.
 
-**CompanionMem: A Controllable Benchmark for Long-Term Memory Retrieval, Grounding, and Abstention in Companion Dialogue Systems**
+This repository accompanies the manuscript *"Retrieval, Not Capacity: A Controlled Study of
+Long-Term Memory and Grounding in Companion Dialogue Agents"* (submitted to *Information Sciences*).
+The benchmark is the instrument; the paper's claims are about the retrieval-capacity trade-off it
+measures. It contains the generator, the validator, the evaluation harness, the released dataset,
+every prediction record behind the reported numbers, and the figure sources.
 
-CompanionMem is a controllable benchmark for evaluating long-term memory in companion-style dialogue systems. Each probe is generated from a scripted, timestamped memory timeline, so every question has a known ground truth **before** the fact it depends on is even introduced. This makes it possible to measure not just retrieval accuracy, but three behaviors that off-the-shelf memory pipelines routinely get wrong:
+## Contents
 
-| Metric | Meaning |
-|---|---|
-| **MRA** (Memory Retrieval Accuracy) | Does the system answer the factual question correctly? |
-| **CF** (Contradiction Flagging) | Does the system flag inconsistencies with previously established facts? |
-| **PCS** (Proactive Confirmation Seeking) | Does the system ask for confirmation instead of silently guessing? |
+| Path | What it is |
+| --- | --- |
+| `build_companionmem.py` | Deterministic generator (slot banks → dialogues → probes) |
+| `validate_companionmem.py` | Ten mechanical validation gates |
+| `v0.3/` | Released dataset: `train.jsonl` (49 dialogues), `dev.jsonl` (12), `test.jsonl` (12), plus `validation_report.json` and `stats.json` |
+| `v0.3/longmemeval_format.jsonl` | The same probes flattened into LongMemEval's record shape, so existing LongMemEval harnesses run unchanged |
+| `harness/run_baselines.py` | Runs the five context configurations against any OpenAI-compatible endpoint |
+| `harness/score_predictions.py` | Rule scorer (exact / contains against gold, `stripped` evaluator, abstention) |
+| `harness/paired_stats.py` | Paired bootstrap CIs for c5−c2, c7−c5, c2−c0 |
+| `harness/dense_retrieval_eval.py` | Retrieval-side comparison, BM25 vs BGE-M3 (no LLM needed) |
+| `harness/c3_full_eval.py` | Dense configuration (c3) end to end: BGE-M3 top-3 sessions → answer |
+| `harness/c3_pair_analysis.py` | Probe-level c2 vs c3 pairing, McNemar, per-type breakdown |
+| `harness/llm_judge.py` | Blind LLM-as-judge audit of the rule scorer |
+| `runs/` | Every prediction record used in the paper, with per-probe scores |
+| `figures/` | Figure sources (PDF vector + PNG preview) |
 
-## Dataset versions
+## Dataset at a glance (v0.3)
 
-| Version | Split | Scenarios | Probes | Notes |
-|---|---|---|---|---|
-| v0.2 | train / dev / test | 5 / 2 / 2 | 336 total | Original release |
-| v0.3 | train / dev / test | 15 / 4 / 4 | 876 total | Expanded sample, revised temporal-gate validation |
+- 73 dialogues, split 49 / 12 / 12 (train / dev / test), fixed seed `20261127`
+- Each dialogue: 20 sessions × 25 turns (500 turns, ≈22.5k characters, ≈5.6k tokens)
+- Each dialogue: 16 typed memory entries `{memory_id, text, session_id, layer, kind, status, supersedes}`
+- Each dialogue: 12 probes across six capabilities — `single-session-user`, `multi-session`,
+  `temporal-reasoning`, `knowledge-update`, `single-session-preference`, `abstention`
+- 876 probes in total; abstention probes are absent-by-construction (the queried fact occurs nowhere
+  in the dialogue) yet sit next to semantically similar fillers
+- Every probe carries `support_memory_ids` (the entries that answer it), `evidence_session_ids`,
+  `answer_aliases`, and — for knowledge-update probes — a `stale_answer`
 
-Both versions ship with a `longmemeval_format.jsonl` export for interoperability with the LongMemEval toolchain.
-
-Each `validation_report.json` records the outcome of the structural validator (`scripts/validate_companionmem.py`): temporal-ordering gates, distractor coverage, and filler-sentence repetition checks.
-
-## Probing configurations
-
-The harness evaluates a memory-augmented dialogue system under 5 configurations (c0–c7):
-
-- **c0** — no memory access (closed-book control)
-- **c1** — memory timestamped entirely *after* the probe time (should be refused)
-- **c2** — memory of the relevant fact only
-- **c5** — the relevant fact plus distractors
-- **c7** — a memory timeline containing a *contradiction* with the probe
-
-## Results snapshot (v0.3, dev+test merged, n=240 per cell)
-
-| Model | c0 MRA | c1 MRA | c2 MRA | c5 MRA | c7 CF |
-|---|---|---|---|---|---|
-| Qwen2.5-32B-AWQ | 10.8 | 0.0 | 52.5 | 86.7 | 65.8 |
-| DeepSeek-V4-Flash | 0.0 | 0.0 | 55.0 | 77.5 | 95.0 |
-
-Key findings: the retrieval gap (c5−c2, 21–29pp) is large and model-agnostic; behavior under contradiction injection (c7−c5) **flips sign** across models; hallucinated answers are near-zero once timestamp guards are in place (c1 = 0 everywhere). Full numbers, bootstrap CIs, and an LLM-judge cross-validation (98.8% agreement, Cohen's κ = 0.905) are in `results/`.
-
-## Repository layout
-
-```
-companionmem/
-├── data/
-│   ├── v0.2/            # dev/test/train .jsonl + LongMemEval export
-│   └── v0.3/            # dev/test/train .jsonl + LongMemEval export
-├── harness/             # evaluation harness (see below)
-├── scripts/
-│   ├── build_companionmem.py    # dataset generator (timeline → probes)
-│   └── validate_companionmem.py # structural validator (temporal gates etc.)
-├── results/             # score.json summaries, reports, LLM-judge records
-└── figures/             # paper figures (PDF + PNG)
-```
+The five context configurations isolate retrieval and nothing else: **c0** no memory, **c1** last
+three sessions verbatim, **c2** BM25 top-3 sessions, **c5** oracle memory (exactly the gold support
+entries), **c7** full immersion (all 20 sessions). A sixth, **c3**, replaces BM25 with BGE-M3 dense
+ranking at the same top-3 session budget.
 
 ## Quick start
 
-```bash
-git clone https://github.com/lingyurou/companionMem.git
-cd companionMem
-```
-
-1. **Serve a model** (any OpenAI-compatible endpoint works; vLLM / SGLang / lmdeploy):
+Validation runs offline and needs nothing but Python 3:
 
 ```bash
-bash harness/serve_lmdeploy.sh   # example: Qwen2.5-32B-AWQ on 2 GPUs
-python harness/check_endpoint.py # sanity check
+python3 validate_companionmem.py --dir v0.3
 ```
 
-2. **Run the full evaluation matrix** (all splits × c0–c7):
+The released `v0.3/validation_report.json` reports zero errors across all ten gates.
+
+To regenerate data (the seed and size reproduce the released split sizes):
 
 ```bash
-DATA=data/v0.3 MODEL_TAG=qwen25_32b_awq bash harness/run_all.sh
-# or invoke directly:
-python harness/run_baselines.py --data data/v0.3/test.jsonl --out runs/test.jsonl \
-    --base-url http://localhost:23333/v1 --model <served-model-name> --workers 8
+python3 build_companionmem.py --n 73 --seed 20261127 --out v0.3_regen --export-longmemeval
 ```
 
-3. **Score predictions** (MRA / CF / PCS with the ev_real grounding check):
+To run the models, point the harness at any OpenAI-compatible chat endpoint. For a local
+tensor-parallel server, `harness/serve_lmdeploy.sh` is the exact invocation used in the paper
+(LMDeploy, 2×V100-32GB, session length 12,288):
 
 ```bash
-python harness/score_predictions.py runs/test.jsonl --data data/v0.3/test.jsonl
+python3 harness/run_baselines.py \
+    --backend openai --base-url http://127.0.0.1:8000/v1 --model auto \
+    --data v0.3/dev.jsonl --configs c0,c1,c2,c5,c7 --workers 4 \
+    --out runs/my_dev.jsonl
+
+python3 harness/score_predictions.py --runs runs/my_dev.jsonl --json-out runs/my_dev.score.json
+python3 harness/paired_stats.py runs/my_dev.jsonl
 ```
 
-4. **Paired significance tests** (bootstrap, 5000 resamples):
+`run_baselines.py --help` lists the remaining flags (`--temperature`, `--max-tokens`, `--limit`).
+
+## Recomputing the paper's numbers without any inference
+
+Because every prediction record is shipped, the statistics reproduce offline. For example, the
+paired c5−c2 and c7−c5 differences for the two evaluated models:
 
 ```bash
-python harness/paired_stats.py runs/runA.score.json runs/runB.score.json
+python3 harness/paired_stats.py runs/v03_dev_qwen25_32b_awq.jsonl runs/v03_test_qwen25_32b_awq.jsonl
+python3 harness/paired_stats.py runs/v03_dev_deepseek_v4_flash.jsonl runs/v03_test_deepseek_v4_flash.jsonl
 ```
 
-5. **Optional LLM judging** of disagreements between automatic metrics and a strong judge model:
+The dense-retrieval comparison (Table 8 of the manuscript) needs only the embedding model:
 
 ```bash
-python harness/llm_judge.py runs/test.jsonl --base-url <endpoint> --model <judge>
+python3 harness/dense_retrieval_eval.py     # writes runs/b1_dense_retrieval_eval.jsonl
 ```
 
-## Validation gates
+`c3_full_eval.py` and `c3_pair_analysis.py` reproduce the end-to-end dense results; they require
+BGE-M3 (`BAAI/bge-m3`) and a running chat endpoint.
 
-Every dataset release must pass `scripts/validate_companionmem.py`:
+## What is in `runs/`
 
-- **Temporal gates** — every "what happened before X / after X" probe has both events present and correctly ordered in the timeline;
-- **Distractor coverage** — every c5 probe has ≥1 plausible distractor from a different memory entry;
-- **Filler repetition** — filler-sentence repetition rate is checked against the scenario's own baseline, not a global threshold.
+| File | Rows | Content |
+| --- | --- | --- |
+| `v03_dev_*.jsonl`, `v03_test_*.jsonl` | 720 each | v0.3, five configurations: 14B, 32B, DeepSeek |
+| `v03_c3_*.jsonl` | 288 each | Dense configuration, answerable probes only |
+| `dev_*.jsonl`, `test_*.jsonl` | 240 each | v0.2 replication cohort, five configurations |
+| `llm_judge.jsonl` | 1,133 | Blind judge audit of every non-abstaining prediction |
+| `llm_judge_disagreements.jsonl` | 14 | The complete disagreement ledger |
+| `b1_dense_retrieval_eval.jsonl` | 240 | Retrieval-side BM25 vs BGE-M3 comparison |
 
-`data/*/validation_report.json` records the passing run.
+5,856 model inferences in total (4,320 on v0.3 for three models, 960 on the v0.2 replication
+cohort for two models, 576 on the c3 dense configuration), plus 1,133 judge audits. Records are one JSON object per line and
+carry `dialogue_id`, `probe_id`, `config`, `model`, `question`, `gold`, `prediction`, `correct`.
 
-## License
+## Environment
 
-Code is released under the [Apache License 2.0](LICENSE). The dataset files under `data/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Python 3.10. The core scripts use only the standard library; `run_baselines.py`, `c3_full_eval.py`,
+and `dense_retrieval_eval.py` additionally need an HTTP client and, for the dense components,
+`FlagEmbedding` or `sentence-transformers` with `BAAI/bge-m3`. Models used in the paper:
+Qwen2.5-14B-Instruct-AWQ (local, LMDeploy, tensor parallel 1, one V100-32GB), Qwen2.5-32B-Instruct-AWQ
+(local, LMDeploy, tensor parallel 2) and DeepSeek-V4-Flash (hosted, OpenAI-compatible).
+Decoding: temperature 0, max 512 new tokens.
 
-## Citation
+Filler turns are drawn from PersonaChat-style chit-chat and DailyDialog-derived service exchanges;
+those source corpora are not redistributed here, only the generated dialogues that embed them.
 
-If you use CompanionMem, please cite the accompanying paper (under review; citation details to be updated upon acceptance). Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+## Licence and citation
 
-## Acknowledgments
+Code: MIT. Dataset (`v0.3/`): CC BY 4.0. These are the conventional defaults for benchmark releases;
+change them if your institution requires otherwise.
 
-Dataset format interop follows [LongMemEval](https://github.com/xiaowu0162/LongMemEval).
+```bibtex
+@misc{companionmem2026,
+  title  = {Retrieval, Not Capacity: A Controlled Study of Long-Term Memory and Grounding
+            in Companion Dialogue Agents},
+  author = {Guo, Jian and Cheng, Qianqian},
+  year   = {2026},
+  note   = {Benchmark, generator, validator and harness: CompanionMem v0.3}
+}
+```
+
+## Contact
+
+Corresponding author: Qianqian Cheng, nn_mormon@163.com.

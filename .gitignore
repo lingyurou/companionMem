@@ -16,5 +16,5 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Local run outputs (curated score.json + reports live in results/)
-runs/
+# Local registration materials (not part of the public release)
+software_copyright/

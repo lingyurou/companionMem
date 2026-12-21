@@ -1,22 +1,27 @@
 cff-version: 1.2.0
 message: "If you use CompanionMem, please cite the accompanying paper."
-title: "CompanionMem: A Controllable Benchmark for Long-Term Memory Retrieval, Grounding, and Abstention in Companion Dialogue Systems"
+title: "Retrieval, Not Capacity: A Controlled Study of Long-Term Memory and Grounding in Companion Dialogue Agents"
 type: software
 authors:
   - family-names: "Guo"
     given-names: "Jian"
+    affiliation: "Guangxi Beibu Gulf Bank, Nanning, China"
   - family-names: "Cheng"
     given-names: "Qianqian"
+    affiliation: "Nanning Mingyue Lake and Xiangsi Lake Park, Nanning, China"
 repository-code: "https://github.com/lingyurou/companionMem"
-license: Apache-2.0
+license: MIT
 keywords:
   - long-term memory
   - dialogue systems
-  - benchmark
+  - retrieval-augmented generation
   - abstention
-  - contradiction detection
+  - benchmark
+  - companion robots
 abstract: >-
-  CompanionMem is a controllable benchmark for long-term memory in companion-style
-  dialogue systems. Probes are generated from timestamped memory timelines, enabling
-  measurement of memory retrieval accuracy (MRA), contradiction flagging (CF), and
-  proactive confirmation seeking (PCS) under controlled memory-access configurations.
+  CompanionMem is a controllable benchmark for long-term memory in companion dialogue
+  systems. Every probe names the exact memory entries that answer it, so oracle and
+  retrieval conditions can be compared on identical probes and prompts and a wrong
+  answer can be attributed to retrieval rather than to generation. CompanionMem v0.3
+  contains 73 dialogues and 876 probes across six capabilities, including abstention
+  probes that are absent by construction.

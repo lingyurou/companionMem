@@ -1,0 +1,19 @@
+{
+  "dialogues": 73,
+  "types": {
+    "single-session-user": 365,
+    "multi-session": 73,
+    "temporal-reasoning": 146,
+    "knowledge-update": 219,
+    "single-session-preference": 73
+  },
+  "errors": [],
+  "warnings": [
+    "记忆句在 dev/test 之间重复 41 条（同值不同实例，不构成泄漏），例如：there's a new colleague, teo, who sits across from me and asks good qu",
+    "dev/test 填充句重复率 24%（自身重复基线 94%，模板库共享，可接受）",
+    "记忆句在 dev/train 之间重复 115 条（同值不同实例，不构成泄漏），例如：there's a new colleague, teo, who sits across from me and asks good qu",
+    "dev/train 填充句重复率 61%（自身重复基线 96%，模板库共享，可接受）",
+    "记忆句在 test/train 之间重复 113 条（同值不同实例，不构成泄漏），例如：there's a new colleague, teo, who sits across from me and asks good qu",
+    "test/train 填充句重复率 65%（自身重复基线 96%，模板库共享，可接受）"
+  ]
+}

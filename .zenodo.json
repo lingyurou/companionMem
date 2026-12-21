@@ -1,0 +1,29 @@
+{
+  "title": "Retrieval, Not Capacity: CompanionMem v0.3, a Controlled Benchmark for Long-Term Memory and Grounding in Companion Dialogue Agents",
+  "upload_type": "dataset",
+  "description": "CompanionMem is a fully controllable benchmark for long-term memory in companion dialogue systems, released as the instrument behind the study 'Retrieval, Not Capacity: A Controlled Study of Long-Term Memory and Grounding in Companion Dialogue Agents'. Every probe carries the exact memory entries that answer it, so oracle and retrieval conditions can be compared on identical probes and prompts, and a wrong answer can be attributed to retrieval rather than to generation. The release contains the deterministic generator, the ten-gate validator, the five-configuration evaluation harness (including the dense-retrieval c3 configuration), CompanionMem v0.3 (73 dialogues, 876 probes, 49/12/12 split), the LongMemEval-format export, all prediction records behind the reported numbers (5,856 model inferences plus 1,133 blind judge audits), and the figure sources.",
+  "creators": [
+    {
+      "name": "Guo, Jian",
+      "affiliation": "Guangxi Beibu Gulf Bank, Nanning, China"
+    },
+    {
+      "name": "Cheng, Qianqian",
+      "affiliation": "Nanning Mingyue Lake and Xiangsi Lake Park, Nanning, China"
+    }
+  ],
+  "license": {
+    "id": "MIT"
+  },
+  "keywords": [
+    "long-term memory",
+    "dialogue systems",
+    "retrieval-augmented generation",
+    "abstention",
+    "benchmark",
+    "companion robots",
+    "long-context evaluation"
+  ],
+  "related_identifiers": [],
+  "notes": "Dataset files in v0.3/ are additionally released under CC BY 4.0. The record title leads with the study's claim; the software artifact is CompanionMem v0.3."
+}
