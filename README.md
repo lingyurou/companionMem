@@ -89,7 +89,7 @@ python3 harness/paired_stats.py runs/v03_dev_qwen25_32b_awq.jsonl runs/v03_test_
 python3 harness/paired_stats.py runs/v03_dev_deepseek_v4_flash.jsonl runs/v03_test_deepseek_v4_flash.jsonl
 ```
 
-The dense-retrieval comparison (Table 8 of the manuscript) needs only the embedding model:
+The dense-retrieval comparison (Table B1 in Appendix B of the manuscript) needs only the embedding model:
 
 ```bash
 python3 harness/dense_retrieval_eval.py     # writes runs/b1_dense_retrieval_eval.jsonl
